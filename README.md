@@ -2,17 +2,18 @@
 
 # Deivisson Rocha — Portfólio
 
-**Portfólio pessoal *one-page* em tema Dark Cyan & Glassmorphism com zero dependências de build.**
+**Portfólio pessoal *one-page* em tema Dark Cyan & Glassmorphism construído com React, Vite, TypeScript, Tailwind CSS e Framer Motion.**
 
 [![Deploy](https://img.shields.io/badge/Live-social--networks--jet.vercel.app-06080d?style=for-the-badge&logo=vercel&logoColor=38bdf8)](https://social-networks-jet.vercel.app/)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](#)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#)
-[![JavaScript](https://img.shields.io/badge/Vanilla_JS-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
+[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](#)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](#)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge)](./LICENSE)
 
 <br />
 
-<img src="./assets/preview.png" alt="Preview do portfólio de Deivisson Rocha" width="800" />
+<img src="./public/assets/preview.png" alt="Preview do portfólio de Deivisson Rocha" width="800" />
 
 </div>
 
@@ -20,33 +21,38 @@
 
 ## Sobre
 
-Portfólio pessoal estruturado em seções navegáveis (**Início**, **Habilidades**, **Projetos**, **Experiências & Formação** e **Contato**) construído com HTML, CSS moderno e JavaScript vanilla — sem frameworks ou etapas de build — pronto para deploy instantâneo na Vercel ou GitHub Pages.
+Portfólio pessoal estruturado em seções navegáveis (**Início**, **Habilidades**, **Projetos**, **Experiências & Formação** e **Contato**), refatorado para uma stack moderna com **React + Vite + TypeScript + Tailwind CSS + Framer Motion**, com animações fluidas e suporte completo a `prefers-reduced-motion`.
 
-### Principais recursos
+### Principais recursos e animações
 
-- **Navegação fixa com Scrollspy** — barra superior responsiva com destaque automático da seção ativa e menu mobile.
-- **Hero interativo** — efeito de digitação (*typewriter*) alternando papéis reais, foto com halo luminoso, botões de ação e ícones sociais.
-- **Minhas Habilidades com filtro por categoria** — 16 tecnologias organizadas em cards *glassmorphism* filtráveis entre `Todas`, `Backend`, `Frontend` e `Dados & Infra`.
-- **Meus Projetos** — cards horizontais destacando `emendas-data-lake` (arquitetura medalhão com MinIO, Airflow, Trino, Hive e Superset), `emendas-tres-bancos` (benchmark PostgreSQL × MongoDB × Cassandra até 1,54M linhas) e `plant-disease-pdi` (visão computacional clássica em Python).
-- **Timeline de Experiências & Formação** — linha do tempo vertical alternada no desktop e adaptada para mobile.
-- **Dark / Light Mode + Bilíngue (PT-BR / EN)** — preferências persistidas em `localStorage`, cópia de e-mail em 1 clique, relógio ao vivo de Arapiraca (BRT) e métricas públicas do GitHub com cache.
+- **Fundo interativo vivo** — constelação de partículas em `<canvas>` responsiva ao ponteiro do mouse, orbes luminosos flutuantes e *spotlight* ambiente adaptados ao tema claro e escuro.
+- **Navegação fixa com Scrollspy, barra de progresso e Command Palette (`Ctrl+K` / `⌘K`)** — barra de progresso de leitura no topo, sublinhado deslizante animado (`layoutId`), paleta de comandos pelo teclado e menu mobile com transição suave.
+- **Hero coreografado + Faixa de Destaques** — entrada escalonada com *blur-in*, efeito *typewriter* nos papéis (`PWDEV`, `Prefeitura de Arapiraca`, `UFAL`), botões magnéticos com brilho (*sheen*), retrato flutuante com halo cônico giratório e métricas animadas.
+- **Habilidades com layout animado** — 16 tecnologias em cards *spotlight* filtráveis (`Todas`, `Backend`, `Frontend`, `Dados & Infra`) com reorganização fluida via `AnimatePresence` + `layoutId`.
+- **Projetos com previews interativos e modal de estudo de caso** — cards com inclinação 3D, terminais bilíngues interativos (fluxo Medalhão clicável, seletor de escala `15K` vs `1,54M` no benchmark e pipeline PDI linha a linha) e modal animado com arquitetura e métricas.
+- **Timeline vinculada ao scroll** — linha central luminosa que se preenche dinamicamente conforme a rolagem (`useScroll` + `useSpring`) com experiências na **PWDEV**, **Prefeitura de Arapiraca**, **UFAL** e **Open Source**.
+- **Dark / Light Mode + Bilíngue (PT-BR / EN)** — preferências persistidas em `localStorage`, cópia de e-mail com feedback animado, relógio ao vivo de Arapiraca (BRT) e contador animado de repositórios públicos do GitHub.
 
 ---
 
 ## Estrutura do projeto
 
 ```text
-portfolio/
-├── index.html          # Estrutura completa (Hero, Habilidades, Projetos, Experiências, Contato)
-├── styles.css          # Tokens Dark/Light, glassmorphism, timeline e responsividade
-├── script.js           # Typewriter, filtro de habilidades, scrollspy, PT/EN, tema e clipboard
-├── assets/
-│   ├── avatar.jpg      # Foto de perfil
-│   ├── favicon.svg     # Monograma vetorial
-│   ├── og-image.png    # Card Open Graph (1200×630)
-│   └── preview.png     # Preview para o README
-├── LICENSE
-└── README.md
+social-networks/
+├── index.html                  # Entrada HTML (SEO, Open Graph e anti-flash de tema)
+├── public/
+│   └── assets/                 # avatar.jpg, favicon.svg, og-image.png, preview.png
+├── src/
+│   ├── main.tsx                # Bootstrap React
+│   ├── App.tsx                 # Composição principal + MotionConfig
+│   ├── index.css               # Tailwind v4, tokens Dark/Light e keyframes
+│   ├── types/                  # Tipagens TypeScript do portfólio
+│   ├── data/                   # Dicionário PT/EN e dados de skills, projetos e experiências
+│   ├── hooks/                  # useTheme, useLanguage, useScrollSpy, useTypewriter, clock e GitHub
+│   └── components/             # AmbientBackground, Header, Hero, Skills, Projects, Experience, Contact, Footer, SpotlightCard, MagneticButton, Toast
+├── vite.config.ts
+├── tsconfig.json
+└── package.json
 ```
 
 ---
@@ -54,12 +60,16 @@ portfolio/
 ## Como rodar localmente
 
 ```bash
-python3 -m http.server 8000
-# ou
-npx serve .
+npm install
+npm run dev
 ```
 
-Acesse `http://localhost:8000`.
+Para gerar o build de produção:
+
+```bash
+npm run build
+npm run preview
+```
 
 ---
 

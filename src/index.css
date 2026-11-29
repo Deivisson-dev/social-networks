@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   Theme Tokens (Dark Sky-Cyan Default + Crisp Light Mode)
+   ========================================================================== */
+:root,
+[data-theme='dark'] {
+  --bg: #06080d;
+  --bg-alt: #0b0f17;
+  --header-bg: rgba(6, 8, 13, 0.72);
+  --header-bg-scrolled: rgba(6, 8, 13, 0.88);
+  --glass: rgba(13, 18, 28, 0.68);
+  --glass-hover: rgba(18, 26, 40, 0.88);
+  --border: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.42);
+
+  --text: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-bright: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-glow: rgba(56, 189, 248, 0.3);
+  --spotlight-color: rgba(56, 189, 248, 0.15);
+
+  --emerald: #22c55e;
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.88);
+  --shadow-glow: 0 0 36px -6px rgba(56, 189, 248, 0.28);
+
+  --btn-primary-bg: #38bdf8;
+  --btn-primary-text: #041018;
+  --btn-primary-hover: #7dd3fc;
+}
+
+[data-theme='light'] {
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --header-bg: rgba(248, 250, 252, 0.78);
+  --header-bg-scrolled: rgba(248, 250, 252, 0.94);
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-hover: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-accent: rgba(2, 132, 199, 0.38);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-bright: #38bdf8;
+  --accent-soft: rgba(2, 132, 199, 0.09);
+  --accent-glow: rgba(2, 132, 199, 0.2);
+  --spotlight-color: rgba(2, 132, 199, 0.11);
+
+  --emerald: #16a34a;
+  --shadow: 0 16px 32px -22px rgba(15, 23, 42, 0.16);
+  --shadow-glow: 0 14px 32px -12px rgba(2, 132, 199, 0.24);
+
+  --btn-primary-bg: #0284c7;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #0369a1;
+}
+
+/* ==========================================================================
+   Base & Smooth Scroll
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Glass Surface & Accent Utilities
+   ========================================================================== */
+.glass-panel {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+  transition: border-color 220ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+
+.glass-panel:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.accent-shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--accent) 0%,
+    var(--accent-bright) 38%,
+    #e0f2fe 50%,
+    var(--accent-bright) 62%,
+    var(--accent) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 5.5s ease-in-out infinite;
+}
+
+[data-theme='light'] .accent-shimmer {
+  background: linear-gradient(
+    110deg,
+    #0369a1 0%,
+    #0284c7 38%,
+    #38bdf8 50%,
+    #0284c7 62%,
+    #0369a1 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Button Sheen & Micro-Interaction Keyframes
+   ========================================================================== */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(140%) skewX(-18deg);
+}
+
+/* Conic Animated Halo Ring around Hero Avatar */
+.avatar-halo-ring {
+  position: relative;
+  padding: 5px;
+  border-radius: 9999px;
+  box-shadow: 0 0 72px -12px var(--accent-glow);
+}
+
+.avatar-halo-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.85),
+    rgba(14, 165, 233, 0.15) 30%,
+    rgba(56, 189, 248, 0.08) 55%,
+    rgba(125, 211, 252, 0.8) 80%,
+    rgba(56, 189, 248, 0.85)
+  );
+  animation: spinSlow 9s linear infinite;
+}
+
+.avatar-halo-ring::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(56, 189, 248, 0.25);
+  animation: spinReverse 22s linear infinite;
+  pointer-events: none;
+}
+
+/* Radar Pulse Dot */
+.radar-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--emerald);
+}
+
+.radar-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background: var(--emerald);
+  opacity: 0.45;
+  animation: radarPulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Ambient Dot Pattern */
+.ambient-dots {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Benchmark Shimmer */
+.bench-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.bench-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  animation: barShimmer 2.8s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(0.9); opacity: 0.65; }
+  70%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes barShimmer {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(220%); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 0.9s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .accent-shimmer,
+  .avatar-halo-ring::before,
+  .avatar-halo-ring::after,
+  .radar-dot::before,
+  .bench-shimmer::after,
+  .animate-blink {
+    animation: none !important;
+  }
+}
