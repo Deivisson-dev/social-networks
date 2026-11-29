@@ -1,69 +1,479 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="style.css">
-    <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deivisson Rocha — Software Developer</title>
+  <meta
+    name="description"
+    content="Deivisson Rocha — Software Developer na Prefeitura de Arapiraca e estudante de Ciência da Computação na UFAL. Links, projetos e contato."
   />
-    <title>Bio / Deivisson</title>
+  <meta name="author" content="Deivisson Rocha" />
+  <meta name="theme-color" content="#09090b" />
+  <link rel="canonical" href="https://social-networks-jet.vercel.app/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://social-networks-jet.vercel.app/" />
+  <meta property="og:title" content="Deivisson Rocha — Software Developer" />
+  <meta
+    property="og:description"
+    content="Software Developer @ Prefeitura de Arapiraca · Ciência da Computação @ UFAL. GitHub, LinkedIn, Instagram, projetos e contato."
+  />
+  <meta property="og:image" content="https://social-networks-jet.vercel.app/assets/og-image.png" />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deivisson Rocha — Software Developer" />
+  <meta
+    name="twitter:description"
+    content="Software Developer @ Prefeitura de Arapiraca · Ciência da Computação @ UFAL. Links, projetos e contato."
+  />
+  <meta name="twitter:image" content="https://social-networks-jet.vercel.app/assets/og-image.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prevent theme flash (dark-first brand, respects saved preference) -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('dr-theme');
+        var theme = savedTheme === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7f9' : '#09090b');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <div class="div-header">
-        <header>
-            <img src="assets/astronaut 1.png" alt="Fotod-Perfil" class="foto-perfil">
-            <h2>Deivisson Rocha</h2>
-            <h5 class="ufal">Graduating in Computer Science at UFAL</h5> 
-            <div class="local">
-                <h5 class="deco">Arapiraca, AL - Brazil</h5>
-            </div>
-        </header>
-    </div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+    <div class="ambient-noise"></div>
+  </div>
 
-    <main>
-        <a href="https://www.instagram.com/deivisson.dev/" target="_blank">
-                <div class="animate__animated animate__fadeInLeft" id="insta">
-                    <div class="insta">
-                        <img src="./assets/instagram.svg" alt="" class="icons">
-                        <h4>Instagram</h4>
-                    </div>
-                </div>
-        </a>
-        <a href="https://github.com/Deivisson-dev" target="_blank">
-            <div class="animate__animated animate__fadeInLeft" id="git">
-                <div class="git">
-                    <img src="./assets/github.svg" alt="" class="icons">
-                    <h4>GitHub</h4>
-                </div>
-            </div>
-        </a>
-        <a href="https://www.linkedin.com/in/deivisson-rocha741/" target="_blank">
-                <div class="animate__animated animate__fadeInLeft" id="lins">
-                    <div class="link">
-                        <img src="./assets/linkedin.svg" alt="" class="icons">
-                        <h4>LinkedIn</h4>
-                    </div>
-                </div>
-        </a>
+  <div class="page">
+    <!-- Top Utility Bar -->
+    <header class="topbar reveal" style="--delay: 0ms">
+      <a href="#top" class="brand-pill" aria-label="Deivisson Rocha">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>@Deivisson-dev</span>
+      </a>
 
-        <a href="#">
-            <div class="animate__animated animate__fadeInLeft" id="porf">
-                <div class="port">
-                    <img src="./assets/code.svg" alt="" class="icons" id="port">
-                    <h4>Portifólio</h4>
-                </div>
-            </div>
-    </a>
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="icon-pill"
+          id="lang-toggle"
+          aria-label="Alternar idioma para inglês"
+          title="PT / EN (L)"
+        >
+          <span class="lang-code" id="lang-label">PT</span>
+        </button>
 
-        <footer>
-            <h5>@2023</h5>
-        </footer>
+        <button
+          type="button"
+          class="icon-pill"
+          id="share-btn"
+          aria-label="Copiar link da página"
+          data-i18n-aria="shareAria"
+          title="Compartilhar"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span class="pill-text" data-i18n="share">Compartilhar</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-pill icon-pill--square"
+          id="theme-toggle"
+          aria-label="Alternar tema claro e escuro"
+          data-i18n-aria="themeAria"
+          title="Tema (T)"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Bento Grid -->
+    <main id="top" class="bento-grid">
+      <!-- 1. Identity Hero Card -->
+      <section class="card card--hero span-3 reveal" style="--delay: 50ms" aria-label="Sobre Deivisson Rocha">
+        <div class="hero-top">
+          <div class="avatar-wrap">
+            <img
+              src="./assets/avatar.jpg"
+              alt="Foto de perfil de Deivisson Rocha"
+              width="88"
+              height="88"
+              class="avatar"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="avatar-badge" title="Online"></span>
+          </div>
+
+          <div class="hero-identity">
+            <div class="availability-pill">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span data-i18n="availability">Aberto a colaborações open source</span>
+            </div>
+            <h1 class="hero-name">Deivisson Rocha</h1>
+            <p class="hero-role" data-i18n="role">
+              Software Developer @ Prefeitura de Arapiraca · Ciência da Computação @ UFAL
+            </p>
+          </div>
+        </div>
+
+        <p class="hero-bio" data-i18n="bio">
+          Construindo plataformas digitais para gestão pública com Laravel, Vue, React e Docker.
+          Focado em arquitetura limpa, ferramentas de produtividade e software open source.
+        </p>
+      </section>
+
+      <!-- 2. Location & Live Local Time Card -->
+      <aside class="card card--location span-1 reveal" style="--delay: 100ms" aria-label="Localização e horário local">
+        <div class="location-grid-bg" aria-hidden="true"></div>
+        <div class="card-kicker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span data-i18n="locationLabel">Localização</span>
+        </div>
+
+        <div class="location-body">
+          <p class="location-city">Arapiraca, AL</p>
+          <p class="location-country" data-i18n="country">Brasil</p>
+        </div>
+
+        <div class="location-clock">
+          <span class="clock-time" id="local-time">--:--</span>
+          <span class="clock-tz">BRT · UTC-3</span>
+        </div>
+      </aside>
+
+      <!-- 3. GitHub Primary Card -->
+      <a
+        href="https://github.com/Deivisson-dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card--interactive card--github span-2 reveal"
+        style="--delay: 150ms"
+        aria-label="Perfil no GitHub — Deivisson-dev"
+      >
+        <div class="card-head">
+          <span class="social-icon social-icon--github" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          </span>
+          <span class="arrow-chip" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="social-body">
+          <div class="social-title-row">
+            <h2 class="card-title">GitHub</h2>
+            <span class="mono-handle">@Deivisson-dev</span>
+          </div>
+          <p class="card-subtitle" data-i18n="githubDesc">
+            Código aberto, experimentos e projetos acadêmicos
+          </p>
+        </div>
+
+        <div class="github-meta">
+          <span class="stat-pill">
+            <strong id="gh-repos">22</strong>
+            <span data-i18n="publicRepos">repos públicos</span>
+          </span>
+          <span class="stat-pill">
+            <strong id="gh-followers">17</strong>
+            <span data-i18n="followers">seguidores</span>
+          </span>
+          <div class="contrib-bars" aria-hidden="true">
+            <span class="lvl-1"></span><span class="lvl-2"></span><span class="lvl-4"></span><span class="lvl-3"></span><span class="lvl-2"></span><span class="lvl-4"></span><span class="lvl-3"></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 4. LinkedIn Card -->
+      <a
+        href="https://www.linkedin.com/in/deivisson-rocha741/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card--interactive card--linkedin span-1 reveal"
+        style="--delay: 200ms"
+        aria-label="Perfil no LinkedIn — Deivisson Rocha"
+      >
+        <div class="card-head">
+          <span class="social-icon social-icon--linkedin" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </span>
+          <span class="arrow-chip" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="social-body">
+          <h2 class="card-title">LinkedIn</h2>
+          <p class="card-subtitle" data-i18n="linkedinDesc">Trajetória e conexões</p>
+        </div>
+
+        <span class="mono-footer">deivisson-rocha741</span>
+      </a>
+
+      <!-- 5. Instagram Card -->
+      <a
+        href="https://www.instagram.com/deivisson.dev/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card--interactive card--instagram span-1 reveal"
+        style="--delay: 240ms"
+        aria-label="Perfil no Instagram — @deivisson.dev"
+      >
+        <div class="card-head">
+          <span class="social-icon social-icon--instagram" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </span>
+          <span class="arrow-chip" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="social-body">
+          <h2 class="card-title">Instagram</h2>
+          <p class="card-subtitle" data-i18n="instagramDesc">Dia a dia e bastidores</p>
+        </div>
+
+        <span class="mono-footer">@deivisson.dev</span>
+      </a>
+
+      <!-- 6. Direct Email Contact Card -->
+      <section class="card card--email span-2 reveal" style="--delay: 280ms" aria-label="Contato por e-mail">
+        <div class="card-head">
+          <span class="social-icon social-icon--email" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <span class="card-kicker-plain" data-i18n="directContact">Contato direto</span>
+        </div>
+
+        <div class="social-body">
+          <h2 class="card-title" data-i18n="emailTitle">Vamos conversar</h2>
+          <p class="email-address">deivisson.profissional@gmail.com</p>
+        </div>
+
+        <div class="email-actions">
+          <a href="mailto:deivisson.profissional@gmail.com" class="btn btn--primary">
+            <span data-i18n="sendEmail">Enviar e-mail</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="btn btn--secondary"
+            id="copy-email-btn"
+            data-email="deivisson.profissional@gmail.com"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+            </svg>
+            <span data-i18n="copyEmail">Copiar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. Tech Stack Card -->
+      <section class="card card--stack span-2 reveal" style="--delay: 320ms" aria-label="Tecnologias principais">
+        <div class="stack-head">
+          <div class="card-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span data-i18n="stackTitle">Stack principal</span>
+          </div>
+          <span class="card-kicker-plain">Full-stack · DevOps</span>
+        </div>
+
+        <ul class="stack-list">
+          <li class="stack-tag">PHP</li>
+          <li class="stack-tag">Laravel</li>
+          <li class="stack-tag">Vue.js</li>
+          <li class="stack-tag">React</li>
+          <li class="stack-tag">TypeScript</li>
+          <li class="stack-tag">Python</li>
+          <li class="stack-tag">Node.js</li>
+          <li class="stack-tag">PostgreSQL</li>
+          <li class="stack-tag">Docker</li>
+          <li class="stack-tag">Linux</li>
+        </ul>
+      </section>
+
+      <!-- 8. Featured Projects / Portfolio Card -->
+      <section class="card card--projects span-4 reveal" style="--delay: 360ms" aria-label="Projetos em destaque">
+        <div class="projects-header">
+          <div>
+            <div class="card-kicker">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+              </svg>
+              <span data-i18n="projectsKicker">Portfólio & Código</span>
+            </div>
+            <h2 class="card-title projects-title" data-i18n="projectsTitle">Projetos em destaque</h2>
+          </div>
+
+          <a
+            href="https://github.com/Deivisson-dev?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="projects-all-link"
+          >
+            <span data-i18n="viewAll">Ver todos</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-item">
+            <div class="project-top">
+              <span class="lang-badge">
+                <span class="lang-dot" style="--lang-color: #3572A5" aria-hidden="true"></span>
+                Python
+              </span>
+              <div class="project-links">
+                <a
+                  href="https://github.com/Deivisson-dev/plant-disease-pdi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  aria-label="Código de plant-disease-pdi no GitHub"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+            <h3 class="project-name">plant-disease-pdi</h3>
+            <p class="project-desc" data-i18n="projPdi">
+              Detecção e quantificação de doenças em folhas com PDI clássico (OpenCV, scikit-image e SVM/RandomForest).
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <span class="lang-badge">
+                <span class="lang-dot" style="--lang-color: #3178c6" aria-hidden="true"></span>
+                TypeScript
+              </span>
+              <div class="project-links">
+                <a
+                  href="https://notes-app-gamma-tawny.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--accent"
+                  aria-label="Demo ao vivo de notes-app"
+                >
+                  Demo ↗
+                </a>
+                <a
+                  href="https://github.com/Deivisson-dev/notes-app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  aria-label="Código de notes-app no GitHub"
+                >
+                  Code ↗
+                </a>
+              </div>
+            </div>
+            <h3 class="project-name">notes-app</h3>
+            <p class="project-desc" data-i18n="projNotes">
+              Aplicação de notas rápidas construída com React, TypeScript e Vite, com deploy contínuo na Vercel.
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-top">
+              <span class="lang-badge">
+                <span class="lang-dot" style="--lang-color: #663399" aria-hidden="true"></span>
+                HTML & CSS
+              </span>
+              <div class="project-links">
+                <a
+                  href="https://barber-shop-ten-beryl.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link project-link--accent"
+                  aria-label="Demo ao vivo de barber-shop"
+                >
+                  Demo ↗
+                </a>
+                <a
+                  href="https://github.com/Deivisson-dev/barber-shop"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="project-link"
+                  aria-label="Código de barber-shop no GitHub"
+                >
+                  Code ↗
+                </a>
+              </div>
+            </div>
+            <h3 class="project-name">barber-shop</h3>
+            <p class="project-desc" data-i18n="projBarber">
+              Landing page responsiva de uma barbearia profissional com foco em layout moderno e conversão.
+            </p>
+          </article>
+        </div>
+      </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer reveal" style="--delay: 420ms">
+      <p>© <span id="current-year">2026</span> Deivisson Rocha</p>
+      <p class="footer-shortcuts" aria-hidden="true">
+        <kbd>T</kbd> <span data-i18n="shortcutTheme">tema</span>
+        <span class="sep">·</span>
+        <kbd>L</kbd> <span data-i18n="shortcutLang">idioma</span>
+        <span class="sep">·</span>
+        <kbd>C</kbd> <span data-i18n="shortcutCopy">e-mail</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Accessible Live Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./script.js" defer></script>
 </body>
 </html>
