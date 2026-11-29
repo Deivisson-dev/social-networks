@@ -27,7 +27,7 @@ Versão portfólio completo do repositório `social-networks`, estruturada em se
 - **Navegação fixa com Scrollspy** — barra superior responsiva com destaque automático da seção ativa e menu mobile.
 - **Hero interativo** — efeito de digitação (*typewriter*) alternando papéis reais, foto com halo luminoso, botões de ação e ícones sociais.
 - **Minhas Habilidades com filtro por categoria** — 16 tecnologias organizadas em cards *glassmorphism* filtráveis entre `Todas`, `Backend`, `Frontend` e `Dados & Infra`.
-- **Meus Projetos com previews reais** — cards horizontais destacando `plant-disease-pdi` (PDI clássico em Python), `notes-app` (React + TypeScript + voz-para-texto) e `barber-shop`, com links diretos para código e demos ao vivo.
+- **Meus Projetos** — cards horizontais destacando `emendas-data-lake` (arquitetura medalhão com MinIO, Airflow, Trino, Hive e Superset), `emendas-tres-bancos` (benchmark PostgreSQL × MongoDB × Cassandra até 1,5M linhas), `plant-disease-pdi` (PDI clássico em Python) e `notes-app` (React + TypeScript + voz-para-texto com demo ao vivo).
 - **Timeline de Experiências & Formação** — linha do tempo vertical alternada no desktop e adaptada para mobile.
 - **Dark / Light Mode + Bilíngue (PT-BR / EN)** — preferências persistidas em `localStorage`, cópia de e-mail em 1 clique, relógio ao vivo de Arapiraca (BRT) e métricas públicas do GitHub com cache.
 
