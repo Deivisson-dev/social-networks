@@ -4,7 +4,7 @@
 
 **Portfólio pessoal *one-page* em tema Dark Cyan & Glassmorphism construído com React, Vite, TypeScript, Tailwind CSS e Framer Motion.**
 
-[![Deploy](https://img.shields.io/badge/Live-social--networks--jet.vercel.app-06080d?style=for-the-badge&logo=vercel&logoColor=38bdf8)](https://social-networks-jet.vercel.app/)
+[![Deploy](https://img.shields.io/badge/Live-deivisson--portfolio.vercel.app-06080d?style=for-the-badge&logo=vercel&logoColor=38bdf8)](https://deivisson-portfolio.vercel.app/)
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](#)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](#)
